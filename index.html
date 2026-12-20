@@ -101,6 +101,22 @@ nav button.active{color:#e0c5ff}
 @media(max-width:380px){.holo-stage{height:170px;margin-left:3px;margin-right:3px}.holo-wave{gap:3px}.holo-wave i{width:2px}h1{font-size:26px;letter-spacing:6px}}
 @media(prefers-reduced-motion:reduce){.holo-wave i,.holo-orbit{animation:none}}
 
+/* NEXUS — living neural core */
+.holo-core{position:relative;z-index:2;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#f4e8ff 0%,#cda2ff 5%,#8050b9 17%,#251536 43%,#100b19 68%);border:1px solid #e7ccff99;box-shadow:0 0 12px #e3c4ff,0 0 32px #a66bea99,0 0 75px #8e4cc955,inset 0 0 20px #e6caff66;animation:coreBreath 3.6s ease-in-out infinite}
+.core-glyph{font:600 31px Georgia,serif;color:#fff7ff;text-shadow:0 0 12px #fff,0 0 28px #d8aaff;animation:glyphPulse 2.8s ease-in-out infinite}
+.core-scan{position:absolute;inset:-9px;border:1px solid #d9b6ff66;border-radius:50%;border-top-color:#fff0ff;border-bottom-color:#a56bdc22;animation:coreSpin 7s linear infinite}
+.holo-core i{position:absolute;inset:-17px;border:1px solid #c18bfa33;border-radius:50%;transform:scaleY(.42) rotate(0deg)}
+.holo-core i:nth-of-type(1){animation:coreSpin 9s linear infinite}
+.holo-core i:nth-of-type(2){transform:scaleY(.42) rotate(60deg);animation:coreSpin 12s linear infinite reverse}
+.holo-core i:nth-of-type(3){transform:scaleY(.42) rotate(120deg);animation:coreSpin 15s linear infinite}
+.holo-particles{position:absolute;inset:0;pointer-events:none}
+.holo-particles b{position:absolute;width:3px;height:3px;border-radius:50%;background:#f0dfff;box-shadow:0 0 9px 2px #bd85ff;animation:particleDrift 4s ease-in-out infinite}
+.holo-particles b:nth-child(1){left:18%;top:28%;animation-delay:-.4s}.holo-particles b:nth-child(2){left:76%;top:22%;animation-delay:-1.2s}.holo-particles b:nth-child(3){left:83%;top:70%;animation-delay:-2s}.holo-particles b:nth-child(4){left:24%;top:76%;animation-delay:-2.8s}.holo-particles b:nth-child(5){left:38%;top:12%;animation-delay:-1.7s}.holo-particles b:nth-child(6){left:62%;top:88%;animation-delay:-.9s}.holo-particles b:nth-child(7){left:10%;top:58%;animation-delay:-3.1s}.holo-particles b:nth-child(8){left:91%;top:48%;animation-delay:-2.3s}
+@keyframes coreBreath{0%,100%{transform:scale(.96);filter:brightness(.9)}50%{transform:scale(1.06);filter:brightness(1.22)}}
+@keyframes glyphPulse{0%,100%{opacity:.8}50%{opacity:1}}
+@keyframes coreSpin{to{transform:rotate(360deg)}}
+@keyframes particleDrift{0%,100%{opacity:.2;transform:translate3d(0,5px,0) scale(.7)}50%{opacity:1;transform:translate3d(5px,-8px,0) scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.holo-core,.core-glyph,.core-scan,.holo-core i,.holo-particles b{animation:none!important}}
 </style>  <link rel="manifest" href="./manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -191,20 +207,5 @@ function navHome(el){document.querySelectorAll('nav button').forEach(b=>b.classL
       window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
     }
   </script>
-</body></html>
-/* NEXUS — living neural core */
-.holo-core{position:relative;z-index:2;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#f4e8ff 0%,#cda2ff 5%,#8050b9 17%,#251536 43%,#100b19 68%);border:1px solid #e7ccff99;box-shadow:0 0 12px #e3c4ff,0 0 32px #a66bea99,0 0 75px #8e4cc955,inset 0 0 20px #e6caff66;animation:coreBreath 3.6s ease-in-out infinite}
-.core-glyph{font:600 31px Georgia,serif;color:#fff7ff;text-shadow:0 0 12px #fff,0 0 28px #d8aaff;animation:glyphPulse 2.8s ease-in-out infinite}
-.core-scan{position:absolute;inset:-9px;border:1px solid #d9b6ff66;border-radius:50%;border-top-color:#fff0ff;border-bottom-color:#a56bdc22;animation:coreSpin 7s linear infinite}
-.holo-core i{position:absolute;inset:-17px;border:1px solid #c18bfa33;border-radius:50%;transform:scaleY(.42) rotate(0deg)}
-.holo-core i:nth-of-type(1){animation:coreSpin 9s linear infinite}
-.holo-core i:nth-of-type(2){transform:scaleY(.42) rotate(60deg);animation:coreSpin 12s linear infinite reverse}
-.holo-core i:nth-of-type(3){transform:scaleY(.42) rotate(120deg);animation:coreSpin 15s linear infinite}
-.holo-particles{position:absolute;inset:0;pointer-events:none}
-.holo-particles b{position:absolute;width:3px;height:3px;border-radius:50%;background:#f0dfff;box-shadow:0 0 9px 2px #bd85ff;animation:particleDrift 4s ease-in-out infinite}
-.holo-particles b:nth-child(1){left:18%;top:28%;animation-delay:-.4s}.holo-particles b:nth-child(2){left:76%;top:22%;animation-delay:-1.2s}.holo-particles b:nth-child(3){left:83%;top:70%;animation-delay:-2s}.holo-particles b:nth-child(4){left:24%;top:76%;animation-delay:-2.8s}.holo-particles b:nth-child(5){left:38%;top:12%;animation-delay:-1.7s}.holo-particles b:nth-child(6){left:62%;top:88%;animation-delay:-.9s}.holo-particles b:nth-child(7){left:10%;top:58%;animation-delay:-3.1s}.holo-particles b:nth-child(8){left:91%;top:48%;animation-delay:-2.3s}
-@keyframes coreBreath{0%,100%{transform:scale(.96);filter:brightness(.9)}50%{transform:scale(1.06);filter:brightness(1.22)}}
-@keyframes glyphPulse{0%,100%{opacity:.8}50%{opacity:1}}
-@keyframes coreSpin{to{transform:rotate(360deg)}}
-@keyframes particleDrift{0%,100%{opacity:.2;transform:translate3d(0,5px,0) scale(.7)}50%{opacity:1;transform:translate3d(5px,-8px,0) scale(1.35)}}
-@media(prefers-reduced-motion:reduce){.holo-core,.core-glyph,.core-scan,.holo-core i,.holo-particles b{animation:none!important}}
+</body>
+</html>
