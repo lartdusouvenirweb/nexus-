@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050b18"><meta name="description" content="NEXUS AI — interface mobile personnelle">
+<meta name="theme-color" content="#090611"><meta name="description" content="NEXUS AI — interface mobile personnelle">
 <title>NEXUS AI — Interface</title>
 <style>
 :root{color-scheme:dark;--bg:#050b18;--panel:#0b172a;--panel2:#10233c;--line:#1d3d5d;--cyan:#54d9ff;--blue:#398bff;--muted:#89a9c5;--white:#effaff}
@@ -29,6 +29,42 @@ nav button{flex:1;max-width:160px;background:transparent;border:0;color:#7e9db8;
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.45;box-shadow:0 0 3px currentColor}}@keyframes core{50%{transform:scale(1.055);filter:brightness(1.25)}}@keyframes wave{to{height:22px;opacity:1}}
 @media(min-width:560px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{min-height:124px}.reactor{width:190px;height:190px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* NEXUS AMETHYST — visual refinement */
+:root{--bg:#090611;--panel:#151023;--panel2:#211632;--line:#38284f;--cyan:#c6a6ff;--blue:#9c70ee;--muted:#aa9abf;--white:#f8f3ff}
+body{background:radial-gradient(ellipse at 50% -12%,#392052 0%,#171024 34%,#090611 76%);color:var(--white)}
+body:before{opacity:.12;background-image:linear-gradient(#a77ae6 1px,transparent 1px),linear-gradient(90deg,#a77ae6 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+.top{color:#b7a5cb}.pulse{background:#d9a6ff;box-shadow:0 0 12px #c68aff}
+.ring{border-color:#c18cff88;box-shadow:0 0 34px #a45bff2b,inset 0 0 28px #c18cff20}
+.ring:before{border-color:#e0baff88}.ring:after{border-color:#a77aff88}
+.core{color:#fff0ff;background:radial-gradient(circle at 50% 42%,#a76ce0 0%,#603c8e 38%,#211431 76%);border:1px solid #e0baff;box-shadow:0 0 22px #bd83ff99,0 0 66px #9a4dff55,inset 0 0 28px #e0baff66}
+.satellite{background:#f1d9ff;box-shadow:0 0 13px #d5a6ff}
+h1{text-shadow:0 0 22px #c48cff66;letter-spacing:6px}
+.sub{color:#c2b0d6}.clock{color:#f0e4ff}
+.state{border-color:#654887;background:#211632bb;color:#e1d1f4}
+.section-head strong{color:#f5edff}.section-head span{color:#a994c0}
+.tile{border-color:#3b2b51;background:linear-gradient(145deg,#251936f2,#120d1dF5);box-shadow:0 10px 30px #0005}
+.tile:after{background:#c28aff18}.tile:active{border-color:#d0a4ff}
+.tile .ico{color:#d3adff;text-shadow:0 0 16px #bb83ff99}
+.panel{border-color:#39294e;background:linear-gradient(150deg,#211630f5,#100c1bf5);box-shadow:0 14px 34px #0004}
+.chatlog{color:#f1e7ff}.bubble{background:#2a1c3b;color:#f1e7ff}.bubble.user{background:#493064}
+.bubble small{color:#c09ce8}
+.composer input{background:#100b19;border-color:#49335f;color:#fff}.composer input:focus{border-color:#d0a4ff;box-shadow:0 0 0 3px #bb83ff20}
+.send,.mic{border-color:#9866c8;background:linear-gradient(145deg,#7946a8,#492b70);color:#fff}
+.mic.listening{background:#71334f;border-color:#f0a5d1}
+.wave i{background:#d0a4ff}
+.pc-icon{border-color:#76519c;color:#d4b1ff}
+.tag{color:#e8c5ff;border-color:#8054a8;background:#3b245222}
+.settings-box{border-color:#3b2b51;background:#130e20}
+.settings-box input{background:#100b19;border-color:#49335f;color:#fff}
+.settings-box .save{border-color:#9866c8;background:linear-gradient(100deg,#7946a8,#492b70);color:white}
+.settings-box summary{color:#d4b1ff}
+.footer-note{color:#927fa9}
+nav{background:#100b1df2;border-color:#38264d;box-shadow:0 -10px 35px #0004}
+nav button{color:#9e8bb5}nav button.active{color:#d5b1ff}
+.toast{background:#291a3b;border-color:#8054a8;color:#fff}
+@media(hover:hover){.tile:hover{transform:translateY(-2px);border-color:#9567c4}.send:hover,.mic:hover,.settings-box .save:hover{filter:brightness(1.12)}}
+
 </style>  <link rel="manifest" href="./manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -69,7 +105,7 @@ nav button{flex:1;max-width:160px;background:transparent;border:0;color:#7e9db8;
 <section class="panel">
 <div class="pc-row"><div class="pc-icon">▣</div><div class="pc-copy"><b>Ordinateur Windows</b><small id="pcstate">Aucun ordinateur relié pour le moment</small></div><span class="tag">EN ATTENTE</span></div>
 </section>
-<p class="footer-note">NEXUS AI • VERSION MOBILE 0.2 • DÉMONSTRATION LOCALE<br>Le moteur IA nécessite un serveur sécurisé à configurer. La connexion PC est en préparation.</p>
+<p class="footer-note">NEXUS AI • VERSION MOBILE 0.3 • DÉMONSTRATION LOCALE<br>Le moteur IA nécessite un serveur sécurisé à configurer. La connexion PC est en préparation.</p>
 </main>
 <nav><button class="active" onclick="navHome(this)"><span>⌂</span>ACCUEIL</button><button onclick="focusChat()"><span>◉</span>ASSISTANT</button><button onclick="pcInfo()"><span>▣</span>MON PC</button><button onclick="settingsInfo()"><span>⚙</span>RÉGLAGES</button></nav>
 <div class="toast" id="toast"></div>
