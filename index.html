@@ -412,6 +412,40 @@ body.nexus-speaking .holo-particles b{animation-duration:2s}
 @keyframes crossSweep{0%,100%{opacity:.25;transform:scaleX(.72)}50%{opacity:.85;transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.holo-core:after,.holo-cross{animation:none!important}}
 
+
+/* NEXUS — assistant voice orb and unified graphite-red tab */
+#viewAssistant{color:#f4f4f5}
+#viewAssistant .view-heading{padding-bottom:10px}
+#viewAssistant .view-heading .eyebrow{color:#ff737a}
+#viewAssistant .view-heading h2{color:#f5f5f5}
+#viewAssistant .view-heading p{color:#aaa5a7}
+.assistant-orb-wrap{height:142px;display:grid;place-items:center;margin:0 auto 13px;position:relative}
+.assistant-orb{width:76px;height:76px;position:relative;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 43%,#fff 0%,#ffdfe0 3%,#ff5360 9%,#a91626 23%,#302326 49%,#08090a 74%);border:1px solid #ff9a9f;box-shadow:0 0 15px #ff3948,0 0 38px #d51f2d88,0 0 68px #a50d1c44,inset 0 0 22px #ffffff38;animation:assistantOrbIdle 3.2s ease-in-out infinite;z-index:2}
+.assistant-orb:before,.assistant-orb:after{content:"";position:absolute;inset:-11px;border:1px solid #ff777d88;border-radius:50%;border-top:2px solid #fff;animation:assistantOrbSpin 7s linear infinite}
+.assistant-orb:after{inset:-19px;border-color:#d6d6d633;transform:scaleY(.5);animation-duration:10s;animation-direction:reverse}
+.assistant-orb-halo{position:absolute;width:130px;height:42px;border:1px solid #ff596477;border-radius:50%;transform:rotate(-12deg);box-shadow:0 0 20px #f22b3820;animation:assistantHalo 3s ease-in-out infinite alternate}
+.assistant-orb-bars{position:absolute;bottom:0;display:flex;align-items:center;justify-content:center;gap:4px;height:23px}
+.assistant-orb-bars i{width:3px;height:5px;border-radius:4px;background:#ff737a;opacity:.5}
+body.nexus-speaking .assistant-orb{animation:assistantOrbSpeak .42s ease-in-out infinite alternate;box-shadow:0 0 24px #ff8a90,0 0 58px #e62b43,0 0 95px #d51f2d88,inset 0 0 28px #ffffff55}
+body.nexus-speaking .assistant-orb:before{animation-duration:1.6s;border-top-width:3px}
+body.nexus-speaking .assistant-orb:after{animation-duration:2.2s}
+body.nexus-speaking .assistant-orb-halo{animation-duration:.7s;box-shadow:0 0 30px #ff394888}
+body.nexus-speaking .assistant-orb-bars i{animation:assistantVoiceBars .38s ease-in-out infinite alternate;opacity:1}
+body.nexus-speaking .assistant-orb-bars i:nth-child(2n){animation-delay:.12s}
+body.nexus-speaking .assistant-orb-bars i:nth-child(3n){animation-delay:.23s}
+#viewAssistant .panel{border-color:#393538;background:linear-gradient(145deg,#1b1c1e,#0d0e0f);box-shadow:0 12px 30px #0008}
+#viewAssistant .bubble{background:#202124;border-left:2px solid #b52a35;color:#eee}
+#viewAssistant .bubble.user{background:#2a171a;border-left-color:#f04a55}
+#viewAssistant .composer input{background:#080a0b;border-color:#414548;color:#fff}
+#viewAssistant .send,#viewAssistant .mic{border:1px solid #a92b35;background:linear-gradient(110deg,#8f202a,#45151a);color:#fff}
+#viewAssistant .mic.listening{background:#713034;border-color:#ff737a}
+@keyframes assistantOrbIdle{0%,100%{transform:scale(.96);filter:brightness(.92)}50%{transform:scale(1.04);filter:brightness(1.18)}}
+@keyframes assistantOrbSpeak{from{transform:scale(.98)}to{transform:scale(1.16);filter:brightness(1.55)}}
+@keyframes assistantOrbSpin{to{transform:rotate(360deg)}}
+@keyframes assistantHalo{from{transform:rotate(-18deg) scale(.92);opacity:.45}to{transform:rotate(18deg) scale(1.08);opacity:1}}
+@keyframes assistantVoiceBars{from{height:4px;filter:brightness(.8)}to{height:22px;filter:brightness(1.6)}}
+@media(prefers-reduced-motion:reduce){.assistant-orb,.assistant-orb:before,.assistant-orb:after,.assistant-orb-halo,body.nexus-speaking .assistant-orb-bars i{animation:none!important}}
+
 </style>  <link rel="manifest" href="./manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -435,6 +469,10 @@ body.nexus-speaking .holo-particles b{animation-duration:2s}
 </section>
 <section class="view" id="viewAssistant" aria-label="Assistant">
 <div class="view-heading"><span class="eyebrow">INTERFACE DE CONVERSATION</span><h2>Assistant</h2><p>Parlez naturellement à NEXUS.</p></div>
+<div class="assistant-orb-wrap" aria-label="Noyau NEXUS animé pendant la réponse vocale">
+  <div class="assistant-orb-halo"></div><div class="assistant-orb" id="assistantOrb"></div>
+  <div class="assistant-orb-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
 <section class="panel">
 <div class="chatlog" id="log"><div class="bubble"><small>NEXUS</small>Bonjour. Je suis NEXUS, votre assistante personnelle. Je suis là pour vous accompagner avec élégance et efficacité. Que puis-je faire pour vous aujourd’hui ?</div></div>
 <div class="composer"><input id="msg" placeholder="Votre commande…" autocomplete="off"><button class="send" onclick="send()">➤</button></div>
