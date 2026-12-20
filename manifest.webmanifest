@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "NEXUS AI",
+  "short_name": "NEXUS",
+  "description": "Assistant personnel NEXUS AI",
+  "lang": "fr-FR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050b18",
+  "theme_color": "#050b18",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
