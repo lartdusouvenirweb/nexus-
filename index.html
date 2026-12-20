@@ -631,31 +631,45 @@ async function send(){
 }
 input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 function startVoice(){
+ // Le raccourci de l'accueil ouvre l'écran vocal pour rendre l'activation visible.
+ if(!document.getElementById('viewAssistant').classList.contains('active'))showTab('Assistant');
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!window.isSecureContext){notify('La reconnaissance vocale nécessite une connexion HTTPS.');return}
- if(!SR){notify('Reconnaissance vocale non prise en charge par ce navigateur. Essaie le micro du clavier.');return}
- const r=new SR();
+ if(!window.isSecureContext){notify('La commande vocale nécessite une connexion HTTPS.');return}
+ if(!SR){notify('La reconnaissance vocale n’est pas disponible dans ce navigateur. Utilise le micro du clavier Android.');return}
+ if(!mic||!input){notify('Interface microphone indisponible. Recharge NEXUS.');return}
+ let r;
+ try{r=new SR()}catch(error){notify('Impossible d’initialiser la reconnaissance vocale.');return}
  r.lang='fr-FR';r.interimResults=false;r.maxAlternatives=1;
- mic.classList.add('listening');mic.firstChild.textContent='ÉCOUTE EN COURS… ';
+ mic.classList.add('listening');mic.setAttribute('aria-label','Écoute en cours');mic.firstChild.nodeValue='ÉCOUTE EN COURS… ';
  setNexusState('listening','ÉCOUTE ACTIVE');
+ r.onstart=()=>notify('NEXUS écoute. Parle maintenant.');
  r.onresult=e=>{
   const transcript=e.results&&e.results[0]&&e.results[0][0]?e.results[0][0].transcript:'';
   if(transcript){input.value=transcript;send()}else{notify('Aucune parole reconnue. Réessaie près du micro.')}
  };
  r.onerror=e=>{
   const messages={
-   'not-allowed':'Accès au micro refusé par Chrome. Vérifie aussi l’autorisation du site.',
-   'service-not-allowed':'Le service de reconnaissance vocale est bloqué par le navigateur.',
-   'audio-capture':'Aucun micro détecté. Vérifie le micro et le bouton « Accès au micro » dans les réglages rapides Android.',
-   'network':'Le service vocal est inaccessible. Vérifie ta connexion Internet puis réessaie.',
-   'no-speech':'Aucune voix détectée. Parle juste après avoir appuyé sur le bouton.',
+   'not-allowed':'Accès au micro refusé. Vérifie l’autorisation du site dans Chrome.',
+   'service-not-allowed':'Le service vocal est bloqué par le navigateur.',
+   'audio-capture':'Aucun micro détecté. Vérifie le micro Android.',
+   'network':'Le service vocal est inaccessible. Vérifie ta connexion Internet.',
+   'no-speech':'Aucune voix détectée. Parle juste après avoir appuyé.',
    'aborted':'Écoute interrompue.'
   };
-  notify(messages[e.error]||('Erreur de reconnaissance vocale : '+(e.error||'inconnue')));
+  notify(messages[e.error]||('Erreur vocale : '+(e.error||'inconnue')));
+  mic.classList.remove('listening');mic.firstChild.nodeValue='🎙  PARLER';mic.setAttribute('aria-label','Parler');
+  if(document.body.classList.contains('nexus-listening'))setNexusState('ready','PRÊT');
  };
- r.onend=()=>{mic.classList.remove('listening');mic.firstChild.textContent='🎙  PARLER';if(document.body.classList.contains('nexus-listening'))setNexusState('ready','PRÊT')};
- try{r.start()}catch(error){mic.classList.remove('listening');mic.firstChild.textContent='🎙  PARLER';notify('Impossible de démarrer le micro : '+(error.message||error.name||'erreur inconnue'))}
+ r.onend=()=>{
+  mic.classList.remove('listening');mic.firstChild.nodeValue='🎙  PARLER';mic.setAttribute('aria-label','Parler');
+  if(document.body.classList.contains('nexus-listening'))setNexusState('ready','PRÊT');
+ };
+ try{r.start()}catch(error){
+  mic.classList.remove('listening');mic.firstChild.nodeValue='🎙  PARLER';mic.setAttribute('aria-label','Parler');
+  setNexusState('ready','PRÊT');notify('Démarrage du micro impossible : '+(error.message||error.name||'erreur inconnue'));
+ }
 }
+window.startVoice=startVoice;
 function pcInfo(){showTab('PC')}
 function settingsInfo(){const s=document.getElementById('aiSettings');s.open=true;showTab('Settings')}
 function navHome(el){showTab('Home',el)}
