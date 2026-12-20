@@ -356,16 +356,12 @@ function speakNexus(text){
  if(!clean)return;
  const voices=speechSynthesis.getVoices();
  const french=voices.filter(v=>/^fr(-|_)/i.test(v.lang));
- const preferred=
-  french.find(v=>/female|woman|femme|hortense|audrey|amelie|amélie|julie|marie|eloise|éloïse|celine|céline|denise/i.test(v.name))
-  || french.find(v=>/google/i.test(v.name))
-  || french.find(v=>/france/i.test(v.lang))
-  || french[0];
+ // Respect Android's selected system TTS engine/voice (Piper when installed).
+ const preferred=french.find(v=>v.default) || french.find(v=>/france/i.test(v.lang)) || french[0];
  const utterance=new SpeechSynthesisUtterance(clean);
  utterance.lang='fr-FR';
  if(preferred)utterance.voice=preferred;
- // A natural pace and neutral pitch sound less synthetic than exaggerated settings.
- utterance.rate=0.98;
+ utterance.rate=0.96;
  utterance.pitch=1.0;
  utterance.volume=1;
  speechSynthesis.speak(utterance);
