@@ -388,6 +388,30 @@ nav button.active{background:#ff555d12;color:#ff858b}
 nav button span{font-size:18px}
 @keyframes tabEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.view{animation:none}}
+
+/* NEXUS — refined reactor motion */
+.holo-stage{isolation:isolate}
+.holo-visual{perspective:700px}
+.holo-core{will-change:transform,filter;transform-style:preserve-3d}
+.holo-core:after{content:"";position:absolute;inset:-48%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 64%,#ff4b5230 72%,#ffb8bb88 77%,transparent 84% 100%);filter:blur(7px);opacity:.72;animation:reactorHalo 9s linear infinite;pointer-events:none}
+.core-scan{box-shadow:0 0 12px #ff737755;will-change:transform}
+.holo-core i{box-shadow:0 0 12px #ff555522;will-change:transform}
+.holo-orbit{will-change:transform,filter}
+.holo-particles b{will-change:transform,opacity;animation-duration:5.2s}
+.holo-particles b:nth-child(2n){animation-duration:6.4s}
+.holo-particles b:nth-child(3n){animation-duration:4.6s}
+.holo-cross{opacity:.55;animation:crossSweep 4.8s ease-in-out infinite}
+.holo-wave i{transform-origin:center;will-change:transform,opacity}
+body.nexus-listening .holo-core:after{opacity:1;animation-duration:2.4s}
+body.nexus-thinking .holo-core:after{opacity:.9;animation-duration:1.8s}
+body.nexus-speaking .holo-core:after{opacity:1;animation-duration:3.2s}
+body.nexus-listening .holo-particles b{animation-duration:1.8s}
+body.nexus-thinking .holo-particles b{animation-duration:2.4s}
+body.nexus-speaking .holo-particles b{animation-duration:2s}
+@keyframes reactorHalo{to{transform:rotate(360deg)}}
+@keyframes crossSweep{0%,100%{opacity:.25;transform:scaleX(.72)}50%{opacity:.85;transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.holo-core:after,.holo-cross{animation:none!important}}
+
 </style>  <link rel="manifest" href="./manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
