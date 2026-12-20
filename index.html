@@ -126,40 +126,40 @@ nav button.active{color:#e0c5ff}
 </head>
 <body>
 <main>
-<div class="top"><span>NEXUS SYSTEMS</span><span class="live"><i class="pulse"></i> INTERFACE ACTIVE</span></div>
+
 <header class="hero">
 <div class="holo-stage" aria-label="Interface holographique NEXUS"><div class="holo-top"><span>NEURAL INTERFACE</span><span class="holo-live">● ONLINE</span></div><div class="holo-visual"><div class="holo-orbit orbit-a"></div><div class="holo-orbit orbit-b"></div><div class="holo-cross"></div><div class="holo-core"><span class="core-glyph">N</span><span class="core-scan"></span><i></i><i></i><i></i></div><div class="holo-particles"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="holo-wave"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i></div></div><div class="holo-bottom"><span>CORE SYSTEM</span><span>AMETHYST / 01</span></div></div>
-<h1>NEXUS AI</h1><p class="sub">Votre assistant personnel intelligent</p><div class="clock" id="clock">--:--:--</div>
-<div class="state"><i class="pulse"></i> NOYAU MOBILE • MODE LOCAL</div>
+<h1>NEXUS AI</h1><div class="clock" id="clock">--:--:--</div>
+
 </header>
-<div class="section-head"><strong>Centre de commande</strong><span>ACCÈS RAPIDE</span></div>
+<div class="section-head"><strong>Commandes</strong></div>
 <div class="cards">
-<button class="tile" onclick="focusChat()"><span class="ico">◉</span><b>Assistant</b><small>Dialoguer avec NEXUS</small></button>
-<button class="tile" onclick="startVoice()"><span class="ico">⌁</span><b>Commande vocale</b><small>Parler à l'assistant</small></button>
-<button class="tile" onclick="pcInfo()"><span class="ico">▣</span><b>Connexion PC</b><small>Votre poste Windows</small></button>
-<button class="tile" onclick="settingsInfo()"><span class="ico">⚙</span><b>Configuration</b><small>Modules & préférences</small></button>
+<button class="tile" onclick="focusChat()"><span class="ico">◉</span><b>Assistant</b></button>
+<button class="tile" onclick="startVoice()"><span class="ico">⌁</span><b>Commande vocale</b></button>
+<button class="tile" onclick="pcInfo()"><span class="ico">▣</span><b>Connexion PC</b></button>
+<button class="tile" onclick="settingsInfo()"><span class="ico">⚙</span><b>Configuration</b></button>
 </div>
-<div class="section-head"><strong>Terminal de communication</strong><span>CANAL LOCAL</span></div>
+<div class="section-head"><strong>Assistant</strong></div>
 <section class="panel">
-<div class="chatlog" id="log"><div class="bubble"><small>NEXUS • SYSTÈME</small>Bonjour. Le tableau de bord mobile est opérationnel. Que puis-je faire pour vous ?</div></div>
+<div class="chatlog" id="log"><div class="bubble"><small>NEXUS</small>Bonjour. Comment puis-je vous aider ?</div></div>
 <div class="composer"><input id="msg" placeholder="Transmettre une commande…" autocomplete="off"><button class="send" onclick="send()">➤</button></div>
 <button class="mic" id="mic" onclick="startVoice()">🎙 &nbsp; ACTIVER LE MICRO<div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></button>
 </section>
 <details class="settings-box" id="aiSettings">
-<summary>⚙ CONFIGURER LE CERVEAU IA</summary>
-<p>Adresse du serveur sécurisé et code privé NEXUS. Ne saisis jamais ta clé OpenAI ici.</p>
+<summary>⚙ Connexion IA</summary>
+<p>Adresse du serveur et code privé NEXUS. Pas de clé OpenAI.</p>
 <label for="apiUrl">Adresse du Worker NEXUS</label><input id="apiUrl" type="url" placeholder="https://nexus-ai-backend.xxx.workers.dev" autocomplete="url">
 <label for="accessToken">Code privé NEXUS</label><input id="accessToken" type="password" placeholder="Code privé (24 caractères minimum)" autocomplete="off">
-<button class="save" onclick="saveSettings()">ENREGISTRER LA CONNEXION</button>
+<button class="save" onclick="saveSettings()">Enregistrer</button>
 <p id="connectionStatus">Moteur IA non configuré.</p>
 </details>
-<div class="section-head"><strong>État des systèmes</strong><span>APERÇU</span></div>
+<div class="section-head"><strong>Ordinateur</strong></div>
 <section class="panel">
-<div class="pc-row"><div class="pc-icon">▣</div><div class="pc-copy"><b>Ordinateur Windows</b><small id="pcstate">Aucun ordinateur relié pour le moment</small></div><span class="tag">EN ATTENTE</span></div>
+<div class="pc-row"><div class="pc-icon">▣</div><div class="pc-copy"><b>Ordinateur Windows</b><small id="pcstate">Aucun ordinateur relié pour le moment</small></div></div>
 </section>
-<p class="footer-note">NEXUS AI • VERSION MOBILE 0.3 • DÉMONSTRATION LOCALE<br>Le moteur IA nécessite un serveur sécurisé à configurer. La connexion PC est en préparation.</p>
+
 </main>
-<nav><button class="active" onclick="navHome(this)"><span>⌂</span>ACCUEIL</button><button onclick="focusChat()"><span>◉</span>ASSISTANT</button><button onclick="pcInfo()"><span>▣</span>MON PC</button><button onclick="settingsInfo()"><span>⚙</span>RÉGLAGES</button></nav>
+<nav><button class="active" onclick="navHome(this)"><span>⌂</span>Accueil</button><button onclick="focusChat()"><span>◉</span>Assistant</button><button onclick="pcInfo()"><span>▣</span>PC</button><button onclick="settingsInfo()"><span>⚙</span>Réglages</button></nav>
 <div class="toast" id="toast"></div>
 <script>
 const log=document.getElementById('log'),input=document.getElementById('msg'),mic=document.getElementById('mic'),toast=document.getElementById('toast');
