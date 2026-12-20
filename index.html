@@ -117,6 +117,60 @@ nav button.active{color:#e0c5ff}
 @keyframes coreSpin{to{transform:rotate(360deg)}}
 @keyframes particleDrift{0%,100%{opacity:.2;transform:translate3d(0,5px,0) scale(.7)}50%{opacity:1;transform:translate3d(5px,-8px,0) scale(1.35)}}
 @media(prefers-reduced-motion:reduce){.holo-core,.core-glyph,.core-scan,.holo-core i,.holo-particles b{animation:none!important}}
+
+/* NEXUS // graphite-red cinematic interface */
+:root{--bg:#070809;--panel:#111315;--panel2:#191c1f;--line:#34383c;--cyan:#ff4b52;--blue:#b51e2b;--muted:#92979d;--white:#f2f3f4}
+body{background:radial-gradient(ellipse at 50% 5%,#321014 0%,#111214 34%,#070809 76%);color:#f2f3f4}
+body:before{display:none}
+main{max-width:650px;padding-top:calc(18px + env(safe-area-inset-top))}
+.hero{padding:18px 0 16px}
+.holo-stage{max-width:390px;height:210px;border:1px solid #55585c;border-radius:8px;background:linear-gradient(145deg,#222629 0%,#111416 42%,#08090a 100%);box-shadow:0 20px 60px #000b,inset 0 1px #ffffff18,inset 0 -25px 55px #b51e2b12}
+.holo-stage:before{inset:7px;border:1px solid #ffffff12;border-radius:4px}
+.holo-top,.holo-bottom{color:#8e949a;letter-spacing:2.5px}
+.holo-live{color:#ff6268;text-shadow:0 0 12px #ff2638}
+.holo-visual{inset:34px 16px 30px}
+.holo-orbit{border-color:#ff4b5244;box-shadow:0 0 20px #f22b3818;filter:drop-shadow(0 0 5px #d21e2a22)}
+.orbit-b{border-color:#aeb3b833}
+.holo-cross{background:linear-gradient(90deg,transparent,#ff4b5277,transparent);box-shadow:0 0 12px #e52b3888}
+.holo-wave{opacity:.55}
+.holo-wave i{background:linear-gradient(180deg,#f3f3f3,#d52b36 75%,#67151b);box-shadow:0 0 8px #f13a4688}
+.holo-core{width:88px;height:88px;border-radius:24px;transform:rotate(45deg);background:radial-gradient(circle at 50% 48%,#ffb0b3 0%,#ff3e49 8%,#a31320 22%,#25282b 52%,#090a0b 76%);border:1px solid #ff8a8f;box-shadow:0 0 12px #ff3948,0 0 34px #d51f2d99,0 0 75px #a50d1c55,inset 0 0 24px #ffffff26;animation:redCore 3.2s ease-in-out infinite}
+.core-glyph{transform:rotate(-45deg);font-family:Arial,sans-serif;font-size:30px;font-weight:800;color:#fff;text-shadow:0 0 12px #fff,0 0 24px #ff303d}
+.core-scan{inset:-10px;border-color:#ff777d88;border-top-color:#fff;border-bottom-color:#64151b;animation:coreSpin 8s linear infinite}
+.holo-core i{border-color:#d8dadd33}
+.holo-particles b{background:#ff858a;box-shadow:0 0 8px 2px #e62939}
+h1{font-size:29px;letter-spacing:9px;font-weight:700;color:#f5f5f5;text-shadow:0 2px 18px #ff253533}
+.clock{color:#d0d2d4;letter-spacing:3px}
+.section-head{margin:18px 2px 9px}
+.section-head strong{font-size:10px;letter-spacing:2.8px;color:#c5c7c9}
+.cards{gap:8px}
+.tile{min-height:76px;padding:12px;border:1px solid #34383b;border-radius:7px;background:linear-gradient(145deg,#1b1e20,#0e1011);box-shadow:0 7px 20px #0007}
+.tile:after{display:none}
+.tile .ico{font-size:18px;color:#ff555e;text-shadow:0 0 12px #f12d3b88}
+.tile b{font-size:12px;margin-top:5px;letter-spacing:.3px}
+.tile:active,.tile:hover{border-color:#b8323c}
+.panel{border:1px solid #383b3e;border-radius:8px;background:linear-gradient(145deg,#191c1e,#0c0e0f);box-shadow:0 12px 30px #0008}
+.bubble{border-radius:5px;background:#202326;color:#e8e9ea;border-left:2px solid #b52a35}
+.bubble.user{background:#2a171a;border-left-color:#f04a55}
+.bubble small{color:#ff747a}
+.composer input{background:#080a0b;border:1px solid #414548;border-radius:5px;color:#fff}
+.composer input:focus{border-color:#df3945;box-shadow:0 0 0 2px #df39451c}
+.send,.mic,.settings-box .save{border:1px solid #a92b35;border-radius:5px;background:linear-gradient(135deg,#a51e29,#501116);color:#fff}
+.mic{letter-spacing:1.4px;font-size:11px}
+.wave i{background:#ff4b52}
+.pc-icon{border:1px solid #7d343a;border-radius:6px;color:#ff626a}
+.settings-box{border:1px solid #383b3e;border-radius:7px;background:#111314}
+.settings-box input{background:#080a0b;border:1px solid #414548;border-radius:5px}
+.settings-box summary{color:#ff626a;letter-spacing:1px}
+.settings-box .save{width:100%}
+nav{background:#090a0bf2;border-top:1px solid #34383c;backdrop-filter:blur(20px)}
+nav button{color:#777e84;font-size:9px;letter-spacing:1px}
+nav button.active{color:#ff626a}
+.toast{background:#211315;border:1px solid #9c2a34;color:#fff;border-radius:5px}
+@keyframes redCore{0%,100%{filter:brightness(.85);box-shadow:0 0 10px #ff3948,0 0 28px #d51f2d77,0 0 60px #a50d1c44,inset 0 0 24px #ffffff20}50%{filter:brightness(1.25);box-shadow:0 0 18px #ff5962,0 0 45px #e52232bb,0 0 90px #a50d1c77,inset 0 0 28px #ffffff35}}
+@media(max-width:380px){.holo-stage{height:185px}.holo-core{width:78px;height:78px}}
+@media(prefers-reduced-motion:reduce){.holo-core{animation:none}}
+
 </style>  <link rel="manifest" href="./manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -128,7 +182,7 @@ nav button.active{color:#e0c5ff}
 <main>
 
 <header class="hero">
-<div class="holo-stage" aria-label="Interface holographique NEXUS"><div class="holo-top"><span>NEURAL INTERFACE</span><span class="holo-live">● ONLINE</span></div><div class="holo-visual"><div class="holo-orbit orbit-a"></div><div class="holo-orbit orbit-b"></div><div class="holo-cross"></div><div class="holo-core"><span class="core-glyph">N</span><span class="core-scan"></span><i></i><i></i><i></i></div><div class="holo-particles"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="holo-wave"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i></div></div><div class="holo-bottom"><span>CORE SYSTEM</span><span>AMETHYST / 01</span></div></div>
+<div class="holo-stage" aria-label="Interface holographique NEXUS"><div class="holo-top"><span>NEURAL INTERFACE</span><span class="holo-live">● STANDBY</span></div><div class="holo-visual"><div class="holo-orbit orbit-a"></div><div class="holo-orbit orbit-b"></div><div class="holo-cross"></div><div class="holo-core"><span class="core-glyph">N</span><span class="core-scan"></span><i></i><i></i><i></i></div><div class="holo-particles"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="holo-wave"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i></div></div><div class="holo-bottom"><span>CORE SYSTEM</span><span>AMETHYST / 01</span></div></div>
 <h1>NEXUS AI</h1><div class="clock" id="clock">--:--:--</div>
 
 </header>
@@ -142,8 +196,8 @@ nav button.active{color:#e0c5ff}
 <div class="section-head"><strong>Assistant</strong></div>
 <section class="panel">
 <div class="chatlog" id="log"><div class="bubble"><small>NEXUS</small>Bonjour. Comment puis-je vous aider ?</div></div>
-<div class="composer"><input id="msg" placeholder="Transmettre une commande…" autocomplete="off"><button class="send" onclick="send()">➤</button></div>
-<button class="mic" id="mic" onclick="startVoice()">🎙 &nbsp; ACTIVER LE MICRO<div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></button>
+<div class="composer"><input id="msg" placeholder="Votre commande…" autocomplete="off"><button class="send" onclick="send()">➤</button></div>
+<button class="mic" id="mic" onclick="startVoice()">🎙 &nbsp; PARLER<div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></button>
 </section>
 <details class="settings-box" id="aiSettings">
 <summary>⚙ Connexion IA</summary>
@@ -198,7 +252,7 @@ async function send(){
  finally{button.disabled=false;button.textContent='➤'}
 }
 input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){notify('Dictée vocale non disponible ici. Utilise le micro du clavier.');return}const r=new SR();r.lang='fr-FR';r.interimResults=false;mic.classList.add('listening');mic.firstChild.textContent='ÉCOUTE EN COURS… ';r.onresult=e=>{input.value=e.results[0][0].transcript;send()};r.onerror=()=>notify('Micro indisponible ou autorisation refusée.');r.onend=()=>{mic.classList.remove('listening');mic.firstChild.textContent='🎙  ACTIVER LE MICRO'};r.start()}
+function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){notify('Dictée vocale non disponible ici. Utilise le micro du clavier.');return}const r=new SR();r.lang='fr-FR';r.interimResults=false;mic.classList.add('listening');mic.firstChild.textContent='ÉCOUTE EN COURS… ';r.onresult=e=>{input.value=e.results[0][0].transcript;send()};r.onerror=()=>notify('Micro indisponible ou autorisation refusée.');r.onend=()=>{mic.classList.remove('listening');mic.firstChild.textContent='🎙  PARLER'};r.start()}
 function pcInfo(){notify('Le module de liaison sécurisée Windows est en préparation.')}
 function settingsInfo(){const s=document.getElementById('aiSettings');s.open=true;s.scrollIntoView({behavior:'smooth',block:'center'})}
 function navHome(el){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
