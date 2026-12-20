@@ -446,6 +446,14 @@ body.nexus-speaking .assistant-orb-bars i:nth-child(3n){animation-delay:.23s}
 @keyframes assistantVoiceBars{from{height:4px;filter:brightness(.8)}to{height:22px;filter:brightness(1.6)}}
 @media(prefers-reduced-motion:reduce){.assistant-orb,.assistant-orb:before,.assistant-orb:after,.assistant-orb-halo,body.nexus-speaking .assistant-orb-bars i{animation:none!important}}
 
+
+
+/* FIX — navigation active state must stay graphite-red on every tab */
+nav button.active,
+nav button[data-tab="Assistant"].active{color:#ff555e!important;text-shadow:0 0 12px #ff303d88}
+nav button.active span{color:#ff555e!important;text-shadow:0 0 14px #ff303d99}
+nav button.active:after{content:"";display:block;width:22px;height:2px;margin:5px auto 0;background:#ff4b52;box-shadow:0 0 9px #ff303d;border-radius:2px}
+
 </style>  <link rel="manifest" href="./manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
