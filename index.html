@@ -449,7 +449,7 @@ async function send(){
  const url=localStorage.getItem('nexus_api_url'),token=localStorage.getItem('nexus_access_token');
  bubble('VOUS',v);input.value='';
  setNexusState('thinking','ANALYSE EN COURS');
- if(!url||!token){bubble('NEXUS • HORS LIGNE','Le cerveau IA n’est pas encore connecté. Ouvre « Configurer le cerveau IA » pour ajouter le serveur sécurisé et ton code privé.');return}
+ if(!url||!token){bubble('NEXUS • HORS LIGNE','Le cerveau IA n’est pas encore connecté. Ouvre « Configurer le cerveau IA » pour ajouter le serveur sécurisé et ton code privé.');setNexusState('ready','PRÊT');return}
  history.push({role:'user',content:v});
  const button=document.querySelector('.send');button.disabled=true;button.textContent='…';
  try{
