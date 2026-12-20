@@ -357,6 +357,37 @@ body.nexus-thinking .holo-orbit{animation-duration:2s!important}
 @keyframes orbSpeak{to{transform:translate(-50%,-50%) scale(1.13);filter:brightness(1.5)}}
 @media(max-width:380px){.holo-stage{height:218px}.holo-core{width:98px!important;height:98px!important}h1{font-size:27px!important;letter-spacing:6px!important}}
 @media(prefers-reduced-motion:reduce){.holo-core,.holo-wave i,.holo-orbit{animation:none!important}}
+
+/* NEXUS — four focused navigation spaces */
+.view{display:none;animation:tabEnter .32s ease both}
+.view.active{display:block}
+.view-heading{padding:10px 2px 18px}
+.view-heading .eyebrow{font-size:9px;letter-spacing:2.4px;color:#ff737a}
+.view-heading h2{font-size:26px;letter-spacing:1px;margin:6px 0 2px;color:#f4f3f3}
+.view-heading p{margin:0;color:#a6a0a2;font-size:12px}
+.home-status{display:flex;align-items:center;justify-content:center;gap:9px;color:#b8b2b4;font-size:12px;margin:3px 0 17px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#ff626a;box-shadow:0 0 12px #ff626a;animation:pulse 1.8s infinite}
+.home-action{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:15px;border:1px solid #554044;border-radius:12px;background:linear-gradient(120deg,#241719,#121314);color:#f6f1f2;box-shadow:0 12px 30px #0006}
+.home-action-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid #a93c47;border-radius:11px;color:#ff7b82;background:#5a1b231f;font-size:21px}
+.home-action b,.home-action small{display:block}
+.home-action b{font-size:13px}.home-action small{font-size:10px;color:#a9a0a2;margin-top:3px}
+.home-chevron{margin-left:auto;font-size:25px;color:#ff737a}
+.home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.home-shortcuts button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid #393538;border-radius:9px;background:#171719;color:#c7c1c3;font-size:11px}
+.home-shortcuts button span{font-size:17px;color:#ff737a}
+.view .panel{margin-top:0}
+.view .chatlog{min-height:180px;max-height:42vh}
+.pc-panel{padding:17px}
+.pc-description{margin:18px 0 14px;padding-top:14px;border-top:1px solid #393538;color:#aaa3a5;font-size:12px;line-height:1.6}
+.pc-setup{width:100%;padding:12px;border:1px solid #8e3039;border-radius:8px;background:linear-gradient(110deg,#8f202a,#45151a);color:#fff;font-size:12px}
+.view .settings-box{margin:0}
+.settings-footnote{text-align:center;margin:20px 0;color:#827b7e;font-size:10px;letter-spacing:1px}
+nav{gap:4px;padding-left:9px;padding-right:9px}
+nav button{max-width:none;min-height:51px;border-radius:9px;font-size:10px;transition:background .2s,color .2s}
+nav button.active{background:#ff555d12;color:#ff858b}
+nav button span{font-size:18px}
+@keyframes tabEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.view{animation:none}}
 </style>  <link rel="manifest" href="./manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -366,40 +397,48 @@ body.nexus-thinking .holo-orbit{animation-duration:2s!important}
 </head>
 <body>
 <main>
-
+<section class="view active" id="viewHome" aria-label="Accueil">
 <header class="hero">
-<div class="holo-stage" aria-label="Interface holographique NEXUS"><div class="holo-top"><span>NEURAL INTERFACE</span><span class="holo-live" id="coreStatus">● PRÊT</span></div><div class="holo-visual"><div class="holo-orbit orbit-a"></div><div class="holo-orbit orbit-b"></div><div class="holo-cross"></div><div class="holo-core" id="nexusCore"><span class="core-glyph">N</span><span class="core-scan"></span><i></i><i></i><i></i></div><div class="holo-particles"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="holo-wave"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i></div></div><div class="holo-bottom"><span>CORE SYSTEM</span><span>AMETHYST / 01</span></div></div>
+<div class="holo-stage" aria-label="Interface holographique NEXUS"><div class="holo-top"><span>NEURAL INTERFACE</span><span class="holo-live" id="coreStatus">● PRÊT</span></div><div class="holo-visual"><div class="holo-orbit orbit-a"></div><div class="holo-orbit orbit-b"></div><div class="holo-cross"></div><div class="holo-core" id="nexusCore"><span class="core-glyph">N</span><span class="core-scan"></span><i></i><i></i><i></i></div><div class="holo-particles"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="holo-wave"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i></div></div><div class="holo-bottom"><span>CORE SYSTEM</span><span>ULTRON / ORB</span></div></div>
 <h1>NEXUS AI</h1><div class="clock" id="clock">--:--:--</div>
-
 </header>
-<div class="section-head"><strong>Commandes</strong></div>
-<div class="cards">
-<button class="tile" onclick="focusChat()"><span class="ico">◉</span><b>Assistant</b></button>
-<button class="tile" onclick="startVoice()"><span class="ico">⌁</span><b>Commande vocale</b></button>
-<button class="tile" onclick="pcInfo()"><span class="ico">▣</span><b>Connexion PC</b></button>
-<button class="tile" onclick="settingsInfo()"><span class="ico">⚙</span><b>Configuration</b></button>
+<div class="home-status"><span class="status-dot"></span><span>Votre assistante personnelle est prête.</span></div>
+<button class="home-action" onclick="focusChat()"><span class="home-action-icon">◉</span><span><b>Ouvrir l’assistant</b><small>Dialoguer avec NEXUS</small></span><span class="home-chevron">›</span></button>
+<div class="home-shortcuts">
+<button onclick="startVoice()"><span>⌁</span>Commande vocale</button>
+<button onclick="pcInfo()"><span>▣</span>Contrôle du PC</button>
 </div>
-<div class="section-head"><strong>Assistant</strong></div>
+</section>
+<section class="view" id="viewAssistant" aria-label="Assistant">
+<div class="view-heading"><span class="eyebrow">INTERFACE DE CONVERSATION</span><h2>Assistant</h2><p>Parlez naturellement à NEXUS.</p></div>
 <section class="panel">
 <div class="chatlog" id="log"><div class="bubble"><small>NEXUS</small>Bonjour. Je suis NEXUS, votre assistante personnelle. Je suis là pour vous accompagner avec élégance et efficacité. Que puis-je faire pour vous aujourd’hui ?</div></div>
 <div class="composer"><input id="msg" placeholder="Votre commande…" autocomplete="off"><button class="send" onclick="send()">➤</button></div>
 <button class="mic" id="mic" onclick="startVoice()">🎙 &nbsp; PARLER<div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></button>
 </section>
-<details class="settings-box" id="aiSettings">
-<summary>⚙ Connexion IA</summary>
+</section>
+<section class="view" id="viewPC" aria-label="Ordinateur">
+<div class="view-heading"><span class="eyebrow">CONTRÔLE À DISTANCE</span><h2>Ordinateur</h2><p>Gérez la liaison avec votre PC Windows.</p></div>
+<section class="panel pc-panel">
+<div class="pc-row"><div class="pc-icon">▣</div><div class="pc-copy"><b>Ordinateur Windows</b><small id="pcstate">Aucun ordinateur relié pour le moment</small></div><span class="tag">À configurer</span></div>
+<div class="pc-description">Le module sécurisé permettra à NEXUS de démarrer ou d’éteindre votre ordinateur à votre demande.</div>
+<button class="pc-setup" onclick="notify('Le module de liaison sécurisée Windows est en préparation.')">Préparer la connexion</button>
+</section>
+</section>
+<section class="view" id="viewSettings" aria-label="Paramètres">
+<div class="view-heading"><span class="eyebrow">PERSONNALISATION & SÉCURITÉ</span><h2>Paramètres</h2><p>Configurez la connexion privée de NEXUS.</p></div>
+<details class="settings-box" id="aiSettings" open>
+<summary>Connexion au cerveau IA</summary>
 <p>Adresse du serveur et code privé NEXUS. Pas de clé OpenAI.</p>
 <label for="apiUrl">Adresse du Worker NEXUS</label><input id="apiUrl" type="url" placeholder="https://nexus-ai-backend.xxx.workers.dev" autocomplete="url">
 <label for="accessToken">Code privé NEXUS</label><input id="accessToken" type="password" placeholder="Code privé (24 caractères minimum)" autocomplete="off">
 <button class="save" onclick="saveSettings()">Enregistrer</button>
 <p id="connectionStatus">Moteur IA non configuré.</p>
 </details>
-<div class="section-head"><strong>Ordinateur</strong></div>
-<section class="panel">
-<div class="pc-row"><div class="pc-icon">▣</div><div class="pc-copy"><b>Ordinateur Windows</b><small id="pcstate">Aucun ordinateur relié pour le moment</small></div></div>
+<div class="settings-footnote">Accès personnel · Connexion sécurisée</div>
 </section>
-
 </main>
-<nav><button class="active" onclick="navHome(this)"><span>⌂</span>Accueil</button><button onclick="focusChat()"><span>◉</span>Assistant</button><button onclick="pcInfo()"><span>▣</span>PC</button><button onclick="settingsInfo()"><span>⚙</span>Réglages</button></nav>
+<nav aria-label="Navigation principale"><button class="active" data-tab="Home" onclick="showTab('Home',this)"><span>⌂</span>Accueil</button><button data-tab="Assistant" onclick="showTab('Assistant',this)"><span>◉</span>Assistant</button><button data-tab="PC" onclick="showTab('PC',this)"><span>▣</span>PC</button><button data-tab="Settings" onclick="showTab('Settings',this)"><span>⚙</span>Réglages</button></nav>
 <div class="toast" id="toast"></div>
 <script>
 const log=document.getElementById('log'),input=document.getElementById('msg'),mic=document.getElementById('mic'),toast=document.getElementById('toast');
@@ -410,7 +449,15 @@ document.getElementById('connectionStatus').textContent=savedUrl?'Adresse du ser
 function tick(){document.getElementById('clock').textContent=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())}tick();setInterval(tick,1000);
 function notify(t){toast.textContent=t;toast.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
 function bubble(who,text){const d=document.createElement('div');d.className='bubble'+(who==='VOUS'?' user':'');const s=document.createElement('small');s.textContent=who;d.appendChild(s);d.appendChild(document.createTextNode(text));log.appendChild(d);log.scrollTop=log.scrollHeight}
-function focusChat(){input.focus();document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'center'})}
+function showTab(name,el){
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view'+name));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+ if(el)el.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(name==='Assistant')setTimeout(()=>input.focus({preventScroll:true}),250);
+}
+function focusChat(){showTab('Assistant')}
+
 function setNexusState(state,label){
  document.body.classList.remove("nexus-listening","nexus-thinking","nexus-speaking");
  if(state!=="ready")document.body.classList.add("nexus-"+state);
@@ -489,9 +536,9 @@ function startVoice(){
  r.onend=()=>{mic.classList.remove('listening');mic.firstChild.textContent='🎙  PARLER';if(document.body.classList.contains('nexus-listening'))setNexusState('ready','PRÊT')};
  try{r.start()}catch(error){mic.classList.remove('listening');mic.firstChild.textContent='🎙  PARLER';notify('Impossible de démarrer le micro : '+(error.message||error.name||'erreur inconnue'))}
 }
-function pcInfo(){notify('Le module de liaison sécurisée Windows est en préparation.')}
-function settingsInfo(){const s=document.getElementById('aiSettings');s.open=true;s.scrollIntoView({behavior:'smooth',block:'center'})}
-function navHome(el){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function pcInfo(){showTab('PC')}
+function settingsInfo(){const s=document.getElementById('aiSettings');s.open=true;showTab('Settings')}
+function navHome(el){showTab('Home',el)}
 </script>  <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
