@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426"><title>NEXUS AI</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10243b;--line:#244563;--cyan:#49caff;--muted:#9bb7ce}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#123456 0,#071426 55%);color:#eef8ff;font:16px system-ui,sans-serif;min-height:100vh}
+main{max-width:620px;margin:auto;padding:24px 18px calc(28px + env(safe-area-inset-bottom))}
+header{text-align:center;padding:24px 0 20px}.orb{width:104px;height:104px;border:1px solid var(--cyan);border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;box-shadow:0 0 35px #159bdb55,inset 0 0 25px #159bdb33;font-size:43px;color:var(--cyan)}
+h1{font-size:27px;margin:0;letter-spacing:2px}header p{color:var(--muted);margin:7px 0}
+.status{display:inline-flex;align-items:center;gap:8px;color:#b9d8eb;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:7px 12px;margin-top:12px}.dot{width:7px;height:7px;background:#f3bd55;border-radius:50%}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}.tile{background:linear-gradient(145deg,#132d49,#0c1d32);border:1px solid var(--line);border-radius:17px;padding:18px;text-align:left;color:inherit;min-height:112px}.tile b{display:block;margin-top:9px}.tile small{color:var(--muted)}.ico{font-size:25px;color:var(--cyan)}
+section{background:#0d2036;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}h2{font-size:15px;margin:0 0 12px;color:#bceaff}
+#log{min-height:54px;max-height:230px;overflow:auto;color:#dceeff;font-size:14px;white-space:pre-wrap}.composer{display:flex;gap:8px;margin-top:12px}input{min-width:0;flex:1;background:#071426;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;font-size:16px}button{border:1px solid #247aa3;background:#123d5b;color:white;border-radius:12px;padding:12px 14px;font-size:15px}button:active{transform:scale(.98)}.wide{width:100%;margin-top:10px}.note{font-size:12px;color:var(--muted);line-height:1.5;margin:14px 2px}
+</style></head>
+<body><main>
+<header><div class="orb">✧</div><h1>NEXUS AI</h1><p>Votre assistant personnel</p><div class="status"><span class="dot"></span> Interface mobile — prototype</div></header>
+<div class="grid">
+<button class="tile" onclick="focusChat()"><span class="ico">◉</span><b>Discussion</b><small>Écrire à NEXUS</small></button>
+<button class="tile" onclick="listen()"><span class="ico">🎙</span><b>Commande vocale</b><small>Dicter une demande</small></button>
+<button class="tile" onclick="showPC()"><span class="ico">▣</span><b>Mon PC</b><small>Connexion à venir</small></button>
+<button class="tile" onclick="showSettings()"><span class="ico">⚙</span><b>Paramètres</b><small>Configuration</small></button>
+</div>
+<section><h2>Conversation</h2><div id="log">NEXUS : Bonjour ! Je suis votre interface mobile. Que souhaitez-vous faire ?</div><div class="composer"><input id="msg" placeholder="Écrivez à NEXUS…" autocomplete="off"><button onclick="send()">Envoyer</button></div><button class="wide" onclick="listen()">🎙 Parler</button></section>
+<p class="note">Prototype d’interface : les échanges sont simulés localement. La connexion à un modèle IA et au PC Windows sera ajoutée ensuite. Aucun accès à votre téléphone ou ordinateur n’est effectué.</p>
+</main>
+<script>
+const log=document.getElementById('log'),input=document.getElementById('msg');
+function add(t){log.textContent+='\n\n'+t;log.scrollTop=log.scrollHeight}
+function focusChat(){input.focus()}
+function send(){const v=input.value.trim();if(!v)return;add('Vous : '+v);input.value='';add('NEXUS : Interface de démonstration. La connexion au moteur intelligent sera ajoutée dans une prochaine version.');}
+input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('NEXUS : La dictée vocale n’est pas prise en charge par ce navigateur. Utilisez le micro du clavier.');return}const r=new SR();r.lang='fr-FR';r.onresult=e=>{input.value=e.results[0][0].transcript;send()};r.onerror=()=>add('NEXUS : Dictée interrompue.');r.start()}
+function showPC(){add('NEXUS : Le module de connexion sécurisée à votre PC Windows est en préparation.')}
+function showSettings(){add('NEXUS : Les paramètres seront disponibles dans une prochaine version.')}
+</script></body></html>
