@@ -29,7 +29,13 @@ nav button{flex:1;max-width:160px;background:transparent;border:0;color:#7e9db8;
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.45;box-shadow:0 0 3px currentColor}}@keyframes core{50%{transform:scale(1.055);filter:brightness(1.25)}}@keyframes wave{to{height:22px;opacity:1}}
 @media(min-width:560px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{min-height:124px}.reactor{width:190px;height:190px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-</style></head>
+</style>  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="NEXUS AI">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+</head>
 <body>
 <main>
 <div class="top"><span>NEXUS SYSTEMS</span><span class="live"><i class="pulse"></i> INTERFACE ACTIVE</span></div>
@@ -71,4 +77,9 @@ function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechReco
 function pcInfo(){notify('Le module de liaison sécurisée Windows est en préparation.')}
 function settingsInfo(){notify('Les réglages avancés arriveront avec le moteur NEXUS.')}
 function navHome(el){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-</script></body></html>
+</script>  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+    }
+  </script>
+</body></html>
