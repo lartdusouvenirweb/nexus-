@@ -352,16 +352,21 @@ function focusChat(){input.focus();document.querySelector('.panel').scrollIntoVi
 function speakNexus(text){
  if(!('speechSynthesis' in window))return;
  speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
+ const clean=String(text).replace(/\*\*(.*?)\*\*/g,'$1').replace(/[*_#`]/g,'').replace(/\s+/g,' ').trim();
+ if(!clean)return;
  const voices=speechSynthesis.getVoices();
  const french=voices.filter(v=>/^fr(-|_)/i.test(v.lang));
- const preferred=french.find(v=>/hortense|audrey|amelie|amélie|julie|marie|eloise|éloïse|celine|céline|denise|female|woman|femme/i.test(v.name))
-  || french.find(v=>/google.*français|français.*google/i.test(v.name))
+ const preferred=
+  french.find(v=>/female|woman|femme|hortense|audrey|amelie|amélie|julie|marie|eloise|éloïse|celine|céline|denise/i.test(v.name))
+  || french.find(v=>/google/i.test(v.name))
+  || french.find(v=>/france/i.test(v.lang))
   || french[0];
- if(preferred)utterance.voice=preferred;
+ const utterance=new SpeechSynthesisUtterance(clean);
  utterance.lang='fr-FR';
- utterance.rate=0.93;
- utterance.pitch=1.08;
+ if(preferred)utterance.voice=preferred;
+ // A natural pace and neutral pitch sound less synthetic than exaggerated settings.
+ utterance.rate=0.98;
+ utterance.pitch=1.0;
  utterance.volume=1;
  speechSynthesis.speak(utterance);
 }
