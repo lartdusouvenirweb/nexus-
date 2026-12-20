@@ -295,6 +295,68 @@ nav button.active{color:#f0a1e7!important}
 @keyframes roseCorePulse{0%,100%{transform:translate(-50%,-50%) scale(.97);filter:brightness(.88)}50%{transform:translate(-50%,-50%) scale(1.04);filter:brightness(1.3)}}
 @media(prefers-reduced-motion:reduce){.holo-core{animation:none!important;transform:translate(-50%,-50%)!important}}
 
+
+
+/* NEXUS ULTRON ORB — unified cinematic refresh */
+:root{--bg:#070809;--panel:#111315;--panel2:#191c1f;--line:#373b40;--cyan:#ff555d;--blue:#b52b38;--muted:#9a9da2;--white:#f4f4f5}
+body{background:radial-gradient(ellipse at 50% 12%,#351116 0%,#151214 32%,#070809 76%)!important;color:#f4f4f5}
+main{max-width:620px;padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.hero{padding:22px 0 18px}
+.holo-stage{height:236px;max-width:420px;border:1px solid #575256;border-radius:18px;background:linear-gradient(145deg,#222326,#101113 54%,#090a0b);box-shadow:0 22px 65px #000b,inset 0 1px #ffffff18,inset 0 -25px 55px #b51e2b14}
+.holo-stage:before{border-radius:13px;border-color:#ffffff12}
+.holo-top,.holo-bottom{color:#a7a4a6;letter-spacing:2.2px}
+.holo-live{color:#ff737a;text-shadow:0 0 12px #ff2638}
+.holo-orbit{border-color:#ff596455;box-shadow:0 0 30px #f22b3820}
+.orbit-b{border-color:#c5c6ca44}
+.holo-cross{background:linear-gradient(90deg,transparent,#ff657277,transparent);box-shadow:0 0 13px #e52b3888}
+.holo-core{width:112px!important;height:112px!important;border-radius:50%!important;transform:translate(-50%,-50%)!important;background:radial-gradient(circle at 50% 43%,#fff 0%,#ffdfe0 3%,#ff5360 9%,#a91626 23%,#302326 49%,#08090a 74%)!important;border:1px solid #ff9a9f!important;box-shadow:0 0 18px #ff3948,0 0 48px #d51f2d99,0 0 105px #a50d1c55,inset 0 0 30px #ffffff38!important;animation:ultronOrb 3.2s ease-in-out infinite!important}
+.core-glyph{display:none!important}
+.core-scan{inset:-12px!important;border:1px solid #ff777d66!important;border-top:2px solid #fff!important;border-bottom:1px solid #64151b!important}
+.holo-core i{inset:-20px!important;border-color:#ff737755!important}
+.holo-core i:nth-of-type(2){inset:-29px!important;border-color:#d6d6d622!important}
+.holo-core i:nth-of-type(3){inset:-38px!important;border-color:#ff73772b!important}
+.holo-particles b{background:#ffb3b7!important;box-shadow:0 0 9px 2px #e62939!important}
+.holo-wave{opacity:.5}
+.holo-wave i{background:linear-gradient(180deg,#fff,#e63a46 75%,#67151b)!important;box-shadow:0 0 8px #f13a4688!important}
+h1{font-size:30px!important;letter-spacing:8px!important;color:#f5f5f5!important;text-shadow:0 0 24px #ff253533!important}
+.sub{color:#b4afb2}
+.clock{color:#c8c8ca!important;letter-spacing:3px}
+.state{border-color:#574044;background:#1b1114;color:#e5dadd}
+.section-head{margin:21px 2px 10px}
+.section-head strong{font-size:10px;letter-spacing:2.5px;color:#c9c6c8}
+.cards{gap:9px}
+.tile{min-height:78px;padding:12px;border:1px solid #393538;border-radius:10px;background:linear-gradient(145deg,#202124,#101112);box-shadow:0 8px 22px #0007}
+.tile .ico{color:#ff626a;text-shadow:0 0 12px #f12d3b88}
+.tile b{font-size:12px;letter-spacing:.4px}
+.tile small{color:#a6a2a4}
+.tile:active,.tile:hover{border-color:#b8323c}
+.panel{border:1px solid #393538;border-radius:12px;background:linear-gradient(145deg,#1b1c1e,#0d0e0f);box-shadow:0 12px 30px #0008}
+.chatlog{min-height:120px;max-height:240px;height:auto}
+.bubble{border-radius:7px;background:#202124;border-left:2px solid #b52a35;color:#eee}
+.bubble.user{background:#2a171a;border-left-color:#f04a55}
+.bubble small{color:#ff747a}
+.composer input{background:#080a0b;border:1px solid #414548;border-radius:7px}
+.composer input:focus{border-color:#df3945;box-shadow:0 0 0 2px #df39451c}
+.send,.mic,.settings-box .save{border:1px solid #a92b35;border-radius:7px;background:linear-gradient(110deg,#8f202a,#45151a);color:white}
+.mic{padding:12px}
+.settings-box{border:1px solid #393538;border-radius:10px;background:#111213}
+.settings-box input{background:#080a0b;border:1px solid #414548;border-radius:7px}
+.settings-box summary{color:#ff737a}
+.pc-icon{border-color:#8e3039;color:#ff737a}
+nav{background:#090a0bf2;border-top:1px solid #343033;backdrop-filter:blur(20px)}
+nav button{color:#858184}nav button.active{color:#ff737a}
+.toast{background:#211316;border-color:#9c303b;color:#fff}
+body.nexus-listening .holo-core{animation:orbListen .7s ease-in-out infinite alternate!important;box-shadow:0 0 24px #ff6670,0 0 75px #ff263b!important}
+body.nexus-thinking .holo-core{animation:orbThink 1.15s linear infinite!important;box-shadow:0 0 24px #ff6670,0 0 90px #c51e31!important}
+body.nexus-speaking .holo-core{animation:orbSpeak 1s ease-in-out infinite alternate!important;box-shadow:0 0 28px #ff8a90,0 0 85px #e62b43!important}
+body.nexus-listening .holo-wave i,body.nexus-speaking .holo-wave i{animation:signal .42s ease-in-out infinite alternate!important;opacity:1}
+body.nexus-thinking .holo-orbit{animation-duration:2s!important}
+@keyframes ultronOrb{0%,100%{transform:translate(-50%,-50%) scale(.97);filter:brightness(.9)}50%{transform:translate(-50%,-50%) scale(1.045);filter:brightness(1.24)}}
+@keyframes orbListen{to{transform:translate(-50%,-50%) scale(1.09);filter:brightness(1.5)}}
+@keyframes orbThink{to{transform:translate(-50%,-50%) rotate(360deg) scale(1.02);filter:hue-rotate(18deg) brightness(1.35)}}
+@keyframes orbSpeak{to{transform:translate(-50%,-50%) scale(1.13);filter:brightness(1.5)}}
+@media(max-width:380px){.holo-stage{height:218px}.holo-core{width:98px!important;height:98px!important}h1{font-size:27px!important;letter-spacing:6px!important}}
+@media(prefers-reduced-motion:reduce){.holo-core,.holo-wave i,.holo-orbit{animation:none!important}}
 </style>  <link rel="manifest" href="./manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -306,7 +368,7 @@ nav button.active{color:#f0a1e7!important}
 <main>
 
 <header class="hero">
-<div class="holo-stage" aria-label="Interface holographique NEXUS"><div class="holo-top"><span>NEURAL INTERFACE</span><span class="holo-live">● STANDBY</span></div><div class="holo-visual"><div class="holo-orbit orbit-a"></div><div class="holo-orbit orbit-b"></div><div class="holo-cross"></div><div class="holo-core"><span class="core-glyph">N</span><span class="core-scan"></span><i></i><i></i><i></i></div><div class="holo-particles"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="holo-wave"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i></div></div><div class="holo-bottom"><span>CORE SYSTEM</span><span>AMETHYST / 01</span></div></div>
+<div class="holo-stage" aria-label="Interface holographique NEXUS"><div class="holo-top"><span>NEURAL INTERFACE</span><span class="holo-live" id="coreStatus">● PRÊT</span></div><div class="holo-visual"><div class="holo-orbit orbit-a"></div><div class="holo-orbit orbit-b"></div><div class="holo-cross"></div><div class="holo-core" id="nexusCore"><span class="core-glyph">N</span><span class="core-scan"></span><i></i><i></i><i></i></div><div class="holo-particles"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="holo-wave"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i></div></div><div class="holo-bottom"><span>CORE SYSTEM</span><span>AMETHYST / 01</span></div></div>
 <h1>NEXUS AI</h1><div class="clock" id="clock">--:--:--</div>
 
 </header>
@@ -349,6 +411,12 @@ function tick(){document.getElementById('clock').textContent=new Intl.DateTimeFo
 function notify(t){toast.textContent=t;toast.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
 function bubble(who,text){const d=document.createElement('div');d.className='bubble'+(who==='VOUS'?' user':'');const s=document.createElement('small');s.textContent=who;d.appendChild(s);d.appendChild(document.createTextNode(text));log.appendChild(d);log.scrollTop=log.scrollHeight}
 function focusChat(){input.focus();document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'center'})}
+function setNexusState(state,label){
+ document.body.classList.remove("nexus-listening","nexus-thinking","nexus-speaking");
+ if(state!=="ready")document.body.classList.add("nexus-"+state);
+ const status=document.getElementById("coreStatus");
+ if(status)status.textContent="● "+label;
+}
 function speakNexus(text){
  if(!('speechSynthesis' in window))return;
  speechSynthesis.cancel();
@@ -361,6 +429,9 @@ function speakNexus(text){
  utterance.rate=0.96;
  utterance.pitch=1.0;
  utterance.volume=1;
+ utterance.onstart=()=>setNexusState('speaking','NEXUS PARLE');
+ utterance.onend=()=>setNexusState('ready','PRÊT');
+ utterance.onerror=()=>setNexusState('ready','PRÊT');
  speechSynthesis.speak(utterance);
 }
 
@@ -377,6 +448,7 @@ async function send(){
  const v=input.value.trim();if(!v)return;
  const url=localStorage.getItem('nexus_api_url'),token=localStorage.getItem('nexus_access_token');
  bubble('VOUS',v);input.value='';
+ setNexusState('thinking','ANALYSE EN COURS');
  if(!url||!token){bubble('NEXUS • HORS LIGNE','Le cerveau IA n’est pas encore connecté. Ouvre « Configurer le cerveau IA » pour ajouter le serveur sécurisé et ton code privé.');return}
  history.push({role:'user',content:v});
  const button=document.querySelector('.send');button.disabled=true;button.textContent='…';
@@ -387,7 +459,7 @@ async function send(){
   const answer=String(data.answer||'').trim();if(!answer)throw new Error('Réponse vide du moteur IA.');
   history.push({role:'assistant',content:answer});bubble('NEXUS',answer);
   speakNexus(answer);
- }catch(error){bubble('NEXUS • CONNEXION',error.message||'Connexion impossible. Vérifie le serveur et le code privé.');}
+ }catch(error){bubble('NEXUS • CONNEXION',error.message||'Connexion impossible. Vérifie le serveur et le code privé.');setNexusState('ready','PRÊT');}
  finally{button.disabled=false;button.textContent='➤'}
 }
 input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
@@ -398,6 +470,7 @@ function startVoice(){
  const r=new SR();
  r.lang='fr-FR';r.interimResults=false;r.maxAlternatives=1;
  mic.classList.add('listening');mic.firstChild.textContent='ÉCOUTE EN COURS… ';
+ setNexusState('listening','ÉCOUTE ACTIVE');
  r.onresult=e=>{
   const transcript=e.results&&e.results[0]&&e.results[0][0]?e.results[0][0].transcript:'';
   if(transcript){input.value=transcript;send()}else{notify('Aucune parole reconnue. Réessaie près du micro.')}
@@ -413,7 +486,7 @@ function startVoice(){
   };
   notify(messages[e.error]||('Erreur de reconnaissance vocale : '+(e.error||'inconnue')));
  };
- r.onend=()=>{mic.classList.remove('listening');mic.firstChild.textContent='🎙  PARLER'};
+ r.onend=()=>{mic.classList.remove('listening');mic.firstChild.textContent='🎙  PARLER';if(document.body.classList.contains('nexus-listening'))setNexusState('ready','PRÊT')};
  try{r.start()}catch(error){mic.classList.remove('listening');mic.firstChild.textContent='🎙  PARLER';notify('Impossible de démarrer le micro : '+(error.message||error.name||'erreur inconnue'))}
 }
 function pcInfo(){notify('Le module de liaison sécurisée Windows est en préparation.')}
