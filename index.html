@@ -376,7 +376,31 @@ async function send(){
  finally{button.disabled=false;button.textContent='➤'}
 }
 input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){notify('Dictée vocale non disponible ici. Utilise le micro du clavier.');return}const r=new SR();r.lang='fr-FR';r.interimResults=false;mic.classList.add('listening');mic.firstChild.textContent='ÉCOUTE EN COURS… ';r.onresult=e=>{input.value=e.results[0][0].transcript;send()};r.onerror=()=>notify('Micro indisponible ou autorisation refusée.');r.onend=()=>{mic.classList.remove('listening');mic.firstChild.textContent='🎙  PARLER'};r.start()}
+function startVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!window.isSecureContext){notify('La reconnaissance vocale nécessite une connexion HTTPS.');return}
+ if(!SR){notify('Reconnaissance vocale non prise en charge par ce navigateur. Essaie le micro du clavier.');return}
+ const r=new SR();
+ r.lang='fr-FR';r.interimResults=false;r.maxAlternatives=1;
+ mic.classList.add('listening');mic.firstChild.textContent='ÉCOUTE EN COURS… ';
+ r.onresult=e=>{
+  const transcript=e.results&&e.results[0]&&e.results[0][0]?e.results[0][0].transcript:'';
+  if(transcript){input.value=transcript;send()}else{notify('Aucune parole reconnue. Réessaie près du micro.')}
+ };
+ r.onerror=e=>{
+  const messages={
+   'not-allowed':'Accès au micro refusé par Chrome. Vérifie aussi l’autorisation du site.',
+   'service-not-allowed':'Le service de reconnaissance vocale est bloqué par le navigateur.',
+   'audio-capture':'Aucun micro détecté. Vérifie le micro et le bouton « Accès au micro » dans les réglages rapides Android.',
+   'network':'Le service vocal est inaccessible. Vérifie ta connexion Internet puis réessaie.',
+   'no-speech':'Aucune voix détectée. Parle juste après avoir appuyé sur le bouton.',
+   'aborted':'Écoute interrompue.'
+  };
+  notify(messages[e.error]||('Erreur de reconnaissance vocale : '+(e.error||'inconnue')));
+ };
+ r.onend=()=>{mic.classList.remove('listening');mic.firstChild.textContent='🎙  PARLER'};
+ try{r.start()}catch(error){mic.classList.remove('listening');mic.firstChild.textContent='🎙  PARLER';notify('Impossible de démarrer le micro : '+(error.message||error.name||'erreur inconnue'))}
+}
 function pcInfo(){notify('Le module de liaison sécurisée Windows est en préparation.')}
 function settingsInfo(){const s=document.getElementById('aiSettings');s.open=true;s.scrollIntoView({behavior:'smooth',block:'center'})}
 function navHome(el){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
