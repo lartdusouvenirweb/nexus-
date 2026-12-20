@@ -171,6 +171,49 @@ nav button.active{color:#ff626a}
 @media(max-width:380px){.holo-stage{height:185px}.holo-core{width:78px;height:78px}}
 @media(prefers-reduced-motion:reduce){.holo-core{animation:none}}
 
+
+/* NEXUS // complete interface rebuild */
+body{background:#050607!important;background-image:radial-gradient(ellipse at 50% 34%,#281013 0%,#0b090a 38%,#040506 78%)!important}
+main{max-width:620px;padding:calc(16px + env(safe-area-inset-top)) 18px calc(92px + env(safe-area-inset-bottom))!important}
+.hero{padding:10px 0 8px!important}
+.holo-stage{height:300px!important;max-width:100%!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+.holo-stage:before{display:none!important}
+.holo-top{position:absolute!important;top:3px;left:2px;right:2px;font-size:9px!important;letter-spacing:3px!important}
+.holo-bottom{bottom:2px!important;left:2px!important;right:2px!important;font-size:8px!important}
+.holo-visual{inset:38px 0 35px!important}
+.holo-orbit{width:75%!important;height:58%!important;border:1px solid #ff454533!important;box-shadow:0 0 35px #c51d2b18!important}
+.orbit-b{width:56%!important;height:88%!important;border-color:#b9b9b922!important}
+.holo-cross{width:100%!important;background:linear-gradient(90deg,transparent,#ff4b5277,transparent)!important}
+.holo-core{width:116px!important;height:116px!important;border-radius:50%!important;transform:none!important;background:radial-gradient(circle at 50% 45%,#fff 0%,#ffb0b3 3%,#fa3542 9%,#7d101b 23%,#1b1b1d 48%,#050607 72%)!important;border:1px solid #ff777d!important;box-shadow:0 0 18px #ff3948,0 0 55px #d51f2d99,0 0 115px #a50d1c55,inset 0 0 30px #ffffff38!important;animation:ultronPulse 3s ease-in-out infinite!important}
+.core-glyph{display:none!important}
+.core-scan{inset:-13px!important;border:1px solid #ff666655!important;border-top:2px solid #fff!important;border-bottom:1px solid #6b141b!important}
+.holo-core i{inset:-24px!important;border-color:#f34b5544!important}
+.holo-core i:nth-of-type(2){inset:-32px!important;border-color:#aaa5a522!important}
+.holo-core i:nth-of-type(3){inset:-40px!important;border-color:#f34b5522!important}
+.holo-wave{width:100%!important;opacity:.5!important}
+.holo-wave i{width:2px!important}
+h1{font-size:32px!important;letter-spacing:10px!important;margin-top:3px!important}
+.clock{font-size:11px!important;color:#8f9296!important}
+.section-head{margin:19px 2px 9px!important}
+.section-head strong{font-size:9px!important;letter-spacing:3px!important}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+.tile{min-height:64px!important;padding:10px 8px!important;text-align:center!important;border-radius:4px!important;background:#111315!important;border:1px solid #333!important;box-shadow:none!important}
+.tile .ico{font-size:16px!important}
+.tile b{font-size:10px!important;letter-spacing:.6px!important}
+.tile:nth-child(4){grid-column:2}
+.panel{border-radius:5px!important;background:#0d0f10!important;border:1px solid #292c2f!important;box-shadow:none!important}
+.chatlog{height:110px!important}
+.bubble{font-size:12px!important;background:#17191b!important}
+.composer input{border-radius:3px!important}
+.send{border-radius:3px!important}
+.mic{border-radius:3px!important}
+.settings-box{border-radius:4px!important}
+nav{justify-content:space-around!important;background:#08090af5!important;border-top:1px solid #292b2e!important}
+nav button{font-size:9px!important}
+nav button span{font-size:17px!important}
+@keyframes ultronPulse{0%,100%{transform:scale(.97);filter:brightness(.88)}50%{transform:scale(1.04);filter:brightness(1.3)}}
+@media(max-width:380px){.holo-stage{height:270px!important}.holo-core{width:100px!important;height:100px!important}h1{font-size:28px!important}}
+
 </style>  <link rel="manifest" href="./manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
