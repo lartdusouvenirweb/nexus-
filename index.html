@@ -2,36 +2,73 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071426"><title>NEXUS AI</title>
+<meta name="theme-color" content="#050b18"><meta name="description" content="NEXUS AI — interface mobile personnelle">
+<title>NEXUS AI — Interface</title>
 <style>
-:root{color-scheme:dark;--bg:#071426;--panel:#10243b;--line:#244563;--cyan:#49caff;--muted:#9bb7ce}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#123456 0,#071426 55%);color:#eef8ff;font:16px system-ui,sans-serif;min-height:100vh}
-main{max-width:620px;margin:auto;padding:24px 18px calc(28px + env(safe-area-inset-bottom))}
-header{text-align:center;padding:24px 0 20px}.orb{width:104px;height:104px;border:1px solid var(--cyan);border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;box-shadow:0 0 35px #159bdb55,inset 0 0 25px #159bdb33;font-size:43px;color:var(--cyan)}
-h1{font-size:27px;margin:0;letter-spacing:2px}header p{color:var(--muted);margin:7px 0}
-.status{display:inline-flex;align-items:center;gap:8px;color:#b9d8eb;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:7px 12px;margin-top:12px}.dot{width:7px;height:7px;background:#f3bd55;border-radius:50%}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}.tile{background:linear-gradient(145deg,#132d49,#0c1d32);border:1px solid var(--line);border-radius:17px;padding:18px;text-align:left;color:inherit;min-height:112px}.tile b{display:block;margin-top:9px}.tile small{color:var(--muted)}.ico{font-size:25px;color:var(--cyan)}
-section{background:#0d2036;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}h2{font-size:15px;margin:0 0 12px;color:#bceaff}
-#log{min-height:54px;max-height:230px;overflow:auto;color:#dceeff;font-size:14px;white-space:pre-wrap}.composer{display:flex;gap:8px;margin-top:12px}input{min-width:0;flex:1;background:#071426;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;font-size:16px}button{border:1px solid #247aa3;background:#123d5b;color:white;border-radius:12px;padding:12px 14px;font-size:15px}button:active{transform:scale(.98)}.wide{width:100%;margin-top:10px}.note{font-size:12px;color:var(--muted);line-height:1.5;margin:14px 2px}
+:root{color-scheme:dark;--bg:#050b18;--panel:#0b172a;--panel2:#10233c;--line:#1d3d5d;--cyan:#54d9ff;--blue:#398bff;--muted:#89a9c5;--white:#effaff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#12365a 0%,#09172a 38%,#050b18 75%);color:var(--white);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:linear-gradient(#1b4770 1px,transparent 1px),linear-gradient(90deg,#1b4770 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+main{position:relative;max-width:680px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 17px calc(100px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;letter-spacing:1.7px;text-transform:uppercase}.live{display:flex;align-items:center;gap:7px}.pulse{width:7px;height:7px;border-radius:50%;background:#50f0b0;box-shadow:0 0 12px #50f0b0;animation:pulse 1.8s infinite}
+.hero{text-align:center;padding:24px 0 19px}.reactor{width:174px;height:174px;margin:0 auto 15px;position:relative;display:grid;place-items:center}
+.ring{position:absolute;inset:0;border:1px solid #45cfff66;border-radius:50%;box-shadow:0 0 28px #25a8ff22,inset 0 0 28px #25a8ff18;animation:spin 18s linear infinite}
+.ring:before,.ring:after{content:"";position:absolute;border:1px dashed #55dfff77;border-radius:50%;inset:12px;animation:spin 12s linear infinite reverse}.ring:after{inset:25px;border-style:solid;border-color:#368eff66;animation-duration:9s}
+.core{width:95px;height:95px;border-radius:50%;display:grid;place-items:center;font-size:39px;color:#b9f4ff;background:radial-gradient(circle at 50% 45%,#1d7eae 0%,#10365d 38%,#07172c 72%);border:1px solid #65dcff;box-shadow:0 0 18px #37bfff99,0 0 55px #168cff55,inset 0 0 24px #48d8ff55;animation:core 3.2s ease-in-out infinite}
+.satellite{position:absolute;width:8px;height:8px;border-radius:50%;background:#9df2ff;box-shadow:0 0 12px #52dfff;top:8px;left:83px;transform-origin:4px 79px;animation:spin 5s linear infinite}
+h1{font-size:27px;letter-spacing:5px;margin:0;font-weight:650;text-shadow:0 0 18px #55dfff66}.sub{color:#9cbdd7;font-size:13px;margin:5px 0 12px}.clock{font-variant-numeric:tabular-nums;color:#d9f6ff;font-size:13px;letter-spacing:2px}
+.state{display:inline-flex;align-items:center;gap:8px;border:1px solid #285577;background:#0b2037aa;border-radius:30px;padding:7px 12px;margin-top:12px;color:#b9d9ed;font-size:11px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:19px 2px 10px}.section-head strong{font-size:13px;letter-spacing:1.5px;text-transform:uppercase}.section-head span{font-size:11px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{position:relative;overflow:hidden;text-align:left;color:var(--white);min-height:111px;padding:15px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#102944eF,#09172bea);box-shadow:0 8px 25px #0003;transition:transform .2s,border-color .2s}.tile:after{content:"";position:absolute;width:95px;height:95px;right:-42px;bottom:-48px;border-radius:50%;background:#38c9ff12;filter:blur(3px)}.tile:active{transform:scale(.97);border-color:var(--cyan)}.tile .ico{font-size:23px;color:var(--cyan);text-shadow:0 0 14px #3dcfff88}.tile b{display:block;font-size:14px;margin-top:8px}.tile small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,#0d2038f2,#081426f2);padding:15px;box-shadow:0 12px 30px #0003}.chatlog{height:124px;overflow:auto;color:#dceeff;font-size:13px;white-space:pre-wrap}.bubble{padding:9px 11px;border-radius:12px;margin:7px 0;max-width:95%;background:#102b47;color:#d9f1ff}.bubble.user{margin-left:auto;background:#123d5c}.bubble small{display:block;color:#78b5d7;font-size:10px;margin-bottom:3px}.composer{display:flex;gap:7px;margin-top:11px}.composer input{min-width:0;flex:1;background:#061020;border:1px solid #244967;border-radius:12px;padding:12px;color:white;font-size:16px;outline:none}.composer input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #4bd7ff1c}button{font:inherit;cursor:pointer}.send,.mic{border:1px solid #2a83ad;background:linear-gradient(145deg,#14547b,#0d3455);color:white;border-radius:12px;padding:0 14px}.mic{width:100%;margin-top:9px;padding:11px}.mic.listening{background:#71334a;border-color:#ff8eac;animation:pulse 1s infinite}
+.wave{height:25px;display:flex;align-items:center;justify-content:center;gap:3px;margin:2px auto 0}.wave i{display:block;width:3px;height:6px;border-radius:5px;background:#54d9ff;opacity:.65}.listening .wave i{animation:wave .55s ease-in-out infinite alternate}.wave i:nth-child(3n){animation-delay:.2s}.wave i:nth-child(2n){animation-delay:.35s}
+.pc-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pc-icon{width:38px;height:38px;border:1px solid #2b6489;border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:19px}.pc-copy{flex:1}.pc-copy b{font-size:13px}.pc-copy small{display:block;color:var(--muted);font-size:11px}.tag{font-size:10px;color:#f4c778;border:1px solid #765d31;padding:5px 8px;border-radius:30px}
+.footer-note{font-size:10px;color:#6e8ca7;text-align:center;margin:15px 8px}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#071426eF;border-top:1px solid #1c3c59;backdrop-filter:blur(18px);display:flex;justify-content:center;gap:5px}
+nav button{flex:1;max-width:160px;background:transparent;border:0;color:#7e9db8;padding:7px 4px;font-size:10px}nav button span{display:block;font-size:19px;margin-bottom:2px}nav button.active{color:var(--cyan)}
+.toast{position:fixed;z-index:10;left:50%;bottom:88px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#143552;border:1px solid #32749a;border-radius:12px;padding:10px 14px;font-size:12px;transition:.25s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.45;box-shadow:0 0 3px currentColor}}@keyframes core{50%{transform:scale(1.055);filter:brightness(1.25)}}@keyframes wave{to{height:22px;opacity:1}}
+@media(min-width:560px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{min-height:124px}.reactor{width:190px;height:190px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style></head>
-<body><main>
-<header><div class="orb">✧</div><h1>NEXUS AI</h1><p>Votre assistant personnel</p><div class="status"><span class="dot"></span> Interface mobile — prototype</div></header>
-<div class="grid">
-<button class="tile" onclick="focusChat()"><span class="ico">◉</span><b>Discussion</b><small>Écrire à NEXUS</small></button>
-<button class="tile" onclick="listen()"><span class="ico">🎙</span><b>Commande vocale</b><small>Dicter une demande</small></button>
-<button class="tile" onclick="showPC()"><span class="ico">▣</span><b>Mon PC</b><small>Connexion à venir</small></button>
-<button class="tile" onclick="showSettings()"><span class="ico">⚙</span><b>Paramètres</b><small>Configuration</small></button>
+<body>
+<main>
+<div class="top"><span>NEXUS SYSTEMS</span><span class="live"><i class="pulse"></i> INTERFACE ACTIVE</span></div>
+<header class="hero">
+<div class="reactor"><div class="ring"></div><div class="core">✧</div><i class="satellite"></i></div>
+<h1>NEXUS AI</h1><p class="sub">Votre assistant personnel intelligent</p><div class="clock" id="clock">--:--:--</div>
+<div class="state"><i class="pulse"></i> NOYAU MOBILE • MODE DÉMO</div>
+</header>
+<div class="section-head"><strong>Centre de commande</strong><span>ACCÈS RAPIDE</span></div>
+<div class="cards">
+<button class="tile" onclick="focusChat()"><span class="ico">◉</span><b>Assistant</b><small>Dialoguer avec NEXUS</small></button>
+<button class="tile" onclick="startVoice()"><span class="ico">⌁</span><b>Commande vocale</b><small>Parler à l'assistant</small></button>
+<button class="tile" onclick="pcInfo()"><span class="ico">▣</span><b>Connexion PC</b><small>Votre poste Windows</small></button>
+<button class="tile" onclick="settingsInfo()"><span class="ico">⚙</span><b>Configuration</b><small>Modules & préférences</small></button>
 </div>
-<section><h2>Conversation</h2><div id="log">NEXUS : Bonjour ! Je suis votre interface mobile. Que souhaitez-vous faire ?</div><div class="composer"><input id="msg" placeholder="Écrivez à NEXUS…" autocomplete="off"><button onclick="send()">Envoyer</button></div><button class="wide" onclick="listen()">🎙 Parler</button></section>
-<p class="note">Prototype d’interface : les échanges sont simulés localement. La connexion à un modèle IA et au PC Windows sera ajoutée ensuite. Aucun accès à votre téléphone ou ordinateur n’est effectué.</p>
+<div class="section-head"><strong>Terminal de communication</strong><span>CANAL LOCAL</span></div>
+<section class="panel">
+<div class="chatlog" id="log"><div class="bubble"><small>NEXUS • SYSTÈME</small>Bonjour. Le tableau de bord mobile est opérationnel. Que puis-je faire pour vous ?</div></div>
+<div class="composer"><input id="msg" placeholder="Transmettre une commande…" autocomplete="off"><button class="send" onclick="send()">➤</button></div>
+<button class="mic" id="mic" onclick="startVoice()">🎙 &nbsp; ACTIVER LE MICRO<div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></button>
+</section>
+<div class="section-head"><strong>État des systèmes</strong><span>APERÇU</span></div>
+<section class="panel">
+<div class="pc-row"><div class="pc-icon">▣</div><div class="pc-copy"><b>Ordinateur Windows</b><small id="pcstate">Aucun ordinateur relié pour le moment</small></div><span class="tag">EN ATTENTE</span></div>
+</section>
+<p class="footer-note">NEXUS AI • VERSION MOBILE 0.2 • DÉMONSTRATION LOCALE<br>Les commandes et la connexion PC seront activées dans les prochaines versions.</p>
 </main>
+<nav><button class="active" onclick="navHome(this)"><span>⌂</span>ACCUEIL</button><button onclick="focusChat()"><span>◉</span>ASSISTANT</button><button onclick="pcInfo()"><span>▣</span>MON PC</button><button onclick="settingsInfo()"><span>⚙</span>RÉGLAGES</button></nav>
+<div class="toast" id="toast"></div>
 <script>
-const log=document.getElementById('log'),input=document.getElementById('msg');
-function add(t){log.textContent+='\n\n'+t;log.scrollTop=log.scrollHeight}
-function focusChat(){input.focus()}
-function send(){const v=input.value.trim();if(!v)return;add('Vous : '+v);input.value='';add('NEXUS : Interface de démonstration. La connexion au moteur intelligent sera ajoutée dans une prochaine version.');}
+const log=document.getElementById('log'),input=document.getElementById('msg'),mic=document.getElementById('mic'),toast=document.getElementById('toast');
+function tick(){document.getElementById('clock').textContent=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())}tick();setInterval(tick,1000);
+function notify(t){toast.textContent=t;toast.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove('show'),2800)}
+function bubble(who,text){const d=document.createElement('div');d.className='bubble'+(who==='VOUS'?' user':'');const s=document.createElement('small');s.textContent=who;d.appendChild(s);d.appendChild(document.createTextNode(text));log.appendChild(d);log.scrollTop=log.scrollHeight}
+function focusChat(){input.focus();document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'center'})}
+function send(){const v=input.value.trim();if(!v)return;bubble('VOUS',v);input.value='';setTimeout(()=>bubble('NEXUS • MODE DÉMO','Commande reçue. Le moteur conversationnel sera connecté dans une prochaine version.'),350)}
 input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('NEXUS : La dictée vocale n’est pas prise en charge par ce navigateur. Utilisez le micro du clavier.');return}const r=new SR();r.lang='fr-FR';r.onresult=e=>{input.value=e.results[0][0].transcript;send()};r.onerror=()=>add('NEXUS : Dictée interrompue.');r.start()}
-function showPC(){add('NEXUS : Le module de connexion sécurisée à votre PC Windows est en préparation.')}
-function showSettings(){add('NEXUS : Les paramètres seront disponibles dans une prochaine version.')}
+function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){notify('Dictée vocale non disponible ici. Utilisez le micro du clavier.');return}const r=new SR();r.lang='fr-FR';r.interimResults=false;mic.classList.add('listening');mic.firstChild.textContent='ÉCOUTE EN COURS… ';r.onresult=e=>{input.value=e.results[0][0].transcript;send()};r.onerror=()=>notify('Micro indisponible ou autorisation refusée.');r.onend=()=>{mic.classList.remove('listening');mic.firstChild.textContent='🎙  ACTIVER LE MICRO'};r.start()}
+function pcInfo(){notify('Le module de liaison sécurisée Windows est en préparation.')}
+function settingsInfo(){notify('Les réglages avancés arriveront avec le moteur NEXUS.')}
+function navHome(el){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
 </script></body></html>
