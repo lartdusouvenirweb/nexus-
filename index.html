@@ -319,7 +319,7 @@ nav button.active{color:#f0a1e7!important}
 </div>
 <div class="section-head"><strong>Assistant</strong></div>
 <section class="panel">
-<div class="chatlog" id="log"><div class="bubble"><small>NEXUS</small>Bonjour. Comment puis-je vous aider ?</div></div>
+<div class="chatlog" id="log"><div class="bubble"><small>NEXUS</small>Bonjour. Je suis NEXUS, votre assistante personnelle. Je suis là pour vous accompagner avec élégance et efficacité. Que puis-je faire pour vous aujourd’hui ?</div></div>
 <div class="composer"><input id="msg" placeholder="Votre commande…" autocomplete="off"><button class="send" onclick="send()">➤</button></div>
 <button class="mic" id="mic" onclick="startVoice()">🎙 &nbsp; PARLER<div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></button>
 </section>
@@ -349,6 +349,24 @@ function tick(){document.getElementById('clock').textContent=new Intl.DateTimeFo
 function notify(t){toast.textContent=t;toast.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
 function bubble(who,text){const d=document.createElement('div');d.className='bubble'+(who==='VOUS'?' user':'');const s=document.createElement('small');s.textContent=who;d.appendChild(s);d.appendChild(document.createTextNode(text));log.appendChild(d);log.scrollTop=log.scrollHeight}
 function focusChat(){input.focus();document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'center'})}
+function speakNexus(text){
+ if(!('speechSynthesis' in window))return;
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ const voices=speechSynthesis.getVoices();
+ const french=voices.filter(v=>/^fr(-|_)/i.test(v.lang));
+ const preferred=french.find(v=>/hortense|audrey|amelie|amélie|julie|marie|eloise|éloïse|celine|céline|denise|female|woman|femme/i.test(v.name))
+  || french.find(v=>/google.*français|français.*google/i.test(v.name))
+  || french[0];
+ if(preferred)utterance.voice=preferred;
+ utterance.lang='fr-FR';
+ utterance.rate=0.93;
+ utterance.pitch=1.08;
+ utterance.volume=1;
+ speechSynthesis.speak(utterance);
+}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
+
 function saveSettings(){
  const url=document.getElementById('apiUrl').value.trim().replace(/\/+$/,'');
  const token=document.getElementById('accessToken').value.trim();
@@ -371,7 +389,7 @@ async function send(){
   if(!response.ok)throw new Error(data.error||'Erreur du serveur NEXUS.');
   const answer=String(data.answer||'').trim();if(!answer)throw new Error('Réponse vide du moteur IA.');
   history.push({role:'assistant',content:answer});bubble('NEXUS',answer);
-  if('speechSynthesis' in window){const utterance=new SpeechSynthesisUtterance(answer);utterance.lang='fr-FR';speechSynthesis.speak(utterance)}
+  speakNexus(answer);
  }catch(error){bubble('NEXUS • CONNEXION',error.message||'Connexion impossible. Vérifie le serveur et le code privé.');}
  finally{button.disabled=false;button.textContent='➤'}
 }
