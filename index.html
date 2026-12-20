@@ -354,19 +354,15 @@ function speakNexus(text){
  speechSynthesis.cancel();
  const clean=String(text).replace(/\*\*(.*?)\*\*/g,'$1').replace(/[*_#`]/g,'').replace(/\s+/g,' ').trim();
  if(!clean)return;
- const voices=speechSynthesis.getVoices();
- const french=voices.filter(v=>/^fr(-|_)/i.test(v.lang));
- // Respect Android's selected system TTS engine/voice (Piper when installed).
- const preferred=french.find(v=>v.default) || french.find(v=>/france/i.test(v.lang)) || french[0];
+ // Do not force a browser-listed voice: let Android's selected TTS engine
+ // (Marmalade TTS) provide the French voice.
  const utterance=new SpeechSynthesisUtterance(clean);
  utterance.lang='fr-FR';
- if(preferred)utterance.voice=preferred;
  utterance.rate=0.96;
  utterance.pitch=1.0;
  utterance.volume=1;
  speechSynthesis.speak(utterance);
 }
-if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
 
 function saveSettings(){
  const url=document.getElementById('apiUrl').value.trim().replace(/\/+$/,'');
