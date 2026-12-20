@@ -1,4 +1,4 @@
-const CACHE = "nexus-ai-v12";
+const CACHE = "nexus-ai-v13";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
